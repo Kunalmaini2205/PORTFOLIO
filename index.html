@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunal Maini - Software Engineer & Web Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            emerald: '#10b981',
+                            dark: '#0f172a',
+                            darker: '#0b1120',
+                            card: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #cbd5e1;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; border-left: 1px solid #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; border: 1px solid #1e293b; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+        .section-padding { padding: 5rem 1rem; }
+        @media (min-width: 640px) { .section-padding { padding: 7rem 2rem; } }
+        @media (min-width: 1024px) { .section-padding { padding: 9rem 4rem; } }
+
+        /* Glassmorphism utility */
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* 3D Card Hover Effects */
+        .card-3d {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .card-3d:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -5px rgba(6, 182, 212, 0.15), 0 0 20px rgba(6, 182, 212, 0.1) inset;
+            border-color: rgba(6, 182, 212, 0.4);
+            z-index: 10;
+        }
+
+        .card-3d-emerald:hover {
+            box-shadow: 0 20px 40px -5px rgba(16, 185, 129, 0.15), 0 0 20px rgba(16, 185, 129, 0.1) inset;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        /* 3D Buttons */
+        .btn-3d {
+            transition: all 0.2s ease;
+            position: relative;
+            transform-style: preserve-3d;
+            border-bottom-width: 4px;
+        }
+        .btn-3d:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+            margin-top: 2px;
+        }
+
+        /* Particles container */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        
+        .glowing-text {
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .glowing-text-cyan {
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+        }
+
+        .profile-img-container {
+            position: relative;
+        }
+        .profile-img-container::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #06b6d4, #3b82f6);
+            z-index: -1;
+            animation: rotateBG 4s linear infinite;
+        }
+        @keyframes rotateBG {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tech-cyan selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-screen-xl mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-heading font-extrabold text-white tracking-wider hover:text-tech-cyan transition-colors duration-200">
+                <i class="fa-solid fa-code text-tech-cyan mr-2"></i>KUNAL MAINI
+            </a>
+            <div class="md:hidden">
+                <button id="menu-button" class="text-slate-300 focus:outline-none focus:text-tech-cyan transition-colors">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <div id="nav-links" class="hidden md:flex md:items-center space-x-6">
+                <a href="#about" class="text-slate-300 hover:text-tech-cyan transition-colors duration-200 font-medium text-sm uppercase tracking-wide">About</a>
+                <a href="#skills" class="text-slate-300 hover:text-tech-cyan transition-colors duration-200 font-medium text-sm uppercase tracking-wide">Skills</a>
+                <a href="#education" class="text-slate-300 hover:text-tech-cyan transition-colors duration-200 font-medium text-sm uppercase tracking-wide">Education</a>
+                <a href="#projects" class="text-slate-300 hover:text-tech-cyan transition-colors duration-200 font-medium text-sm uppercase tracking-wide">Projects</a>
+                <a href="#ui-ux" class="text-slate-300 hover:text-tech-cyan transition-colors duration-200 font-medium text-sm uppercase tracking-wide">UI/UX</a>
+                <a href="#contact" class="text-slate-300 hover:text-tech-cyan transition-colors duration-200 font-medium text-sm uppercase tracking-wide">Contact</a>
+                <a href="https://www.linkedin.com/in/kunalmaini08/" target="_blank" class="bg-tech-blue hover:bg-blue-600 border-blue-700 text-white font-semibold px-5 py-2 rounded-lg btn-3d shadow-lg shadow-blue-500/30">
+                    <i class="fab fa-linkedin-in mr-2"></i>Connect
+                </a>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden glass-card mt-4 mx-4 rounded-xl px-4 pt-2 pb-4 flex-col space-y-3 absolute right-0 left-0">
+            <a href="#about" class="text-slate-300 hover:text-tech-cyan font-medium py-2 border-b border-slate-700/50">About</a>
+            <a href="#skills" class="text-slate-300 hover:text-tech-cyan font-medium py-2 border-b border-slate-700/50">Skills</a>
+            <a href="#education" class="text-slate-300 hover:text-tech-cyan font-medium py-2 border-b border-slate-700/50">Education</a>
+            <a href="#projects" class="text-slate-300 hover:text-tech-cyan font-medium py-2 border-b border-slate-700/50">Projects</a>
+            <a href="#ui-ux" class="text-slate-300 hover:text-tech-cyan font-medium py-2 border-b border-slate-700/50">UI/UX</a>
+            <a href="#contact" class="text-slate-300 hover:text-tech-cyan font-medium py-2 border-b border-slate-700/50">Contact</a>
+            <a href="https://www.linkedin.com/in/kunalmaini08/" target="_blank" class="bg-tech-blue text-white text-center py-3 rounded-lg font-semibold mt-2">
+                <i class="fab fa-linkedin-in mr-2"></i>LinkedIn
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-tech-darker min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div id="particles-js"></div>
+        <div class="max-w-screen-xl mx-auto px-6 z-10 w-full relative">
+            <div class="flex flex-col md:flex-row items-center justify-center md:justify-between w-full h-full gap-12">
+                <div class="md:w-1/2 text-center md:text-left pt-10 md:pt-0">
+                    <div class="inline-block px-4 py-2 rounded-full glass-card border-tech-cyan/30 text-tech-cyan text-sm font-semibold mb-6 animate-pulse">
+                        <i class="fas fa-rocket mr-2"></i>CSE Grad & Future Tech Leader
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold font-heading text-white leading-tight mb-4">
+                        Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-tech-blue glowing-text">Kunal Maini</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-medium text-slate-400 mb-6 font-heading">
+                        Software Engineer <span class="text-tech-emerald">.</span> Web Developer
+                    </h2>
+                    <p class="text-lg text-slate-400 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                        I build responsive, high-performance web applications and design 3D interactive user experiences that leave a lasting impact.
+                    </p>
+                    <div class="space-x-4 flex flex-wrap justify-center md:justify-start gap-y-4">
+                        <a href="#projects" class="bg-tech-cyan hover:bg-cyan-500 border-cyan-600 text-slate-900 px-8 py-3 rounded-lg text-lg font-bold btn-3d shadow-[0_0_20px_rgba(6,182,212,0.4)]">
+                            <i class="fas fa-layer-group mr-2"></i>View Projects
+                        </a>
+                        <a href="Kunal_Maini_CV.pdf" download="Kunal_Maini_CV.pdf" class="bg-tech-blue hover:bg-blue-600 border-blue-600 text-white px-8 py-3 rounded-lg text-lg font-bold btn-3d shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+                            <i class="fas fa-download mr-2"></i>Download CV
+                        </a>
+                        <a href="#contact" class="glass-card hover:bg-slate-800 text-white px-8 py-3 rounded-lg text-lg font-semibold btn-3d border-slate-600 hover:border-slate-500">
+                            <i class="fas fa-envelope mr-2"></i>Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center mt-10 md:mt-0 relative group">
+                    <div class="profile-img-container shadow-[0_0_50px_rgba(59,130,246,0.3)] rounded-full transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
+                        <img src="k.jpg" alt="Kunal Maini" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-tech-darker relative z-10">
+                    </div>
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-6 -right-6 bg-tech-blue/20 p-4 rounded-xl glass-card backdrop-blur-md animate-bounce delay-100 border-blue-500/30">
+                        <i class="fa-brands fa-react text-4xl text-tech-blue"></i>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-tech-emerald/20 p-4 rounded-xl glass-card backdrop-blur-md animate-bounce delay-300 border-emerald-500/30">
+                        <i class="fa-brands fa-node-js text-4xl text-tech-emerald"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Gradient Bottom fade -->
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-tech-dark to-transparent z-10"></div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section-padding bg-tech-dark relative">
+        <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-heading text-white inline-block">
+                    About <span class="text-tech-blue">Me</span>
+                </h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-tech-cyan to-tech-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2 glass-card rounded-2xl p-8 card-3d">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-user-astronaut text-3xl text-tech-cyan mr-4"></i>
+                        <h3 class="text-2xl font-semibold text-white font-heading">The Developer</h3>
+                    </div>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                        I am a highly motivated and tech-savvy 3rd-year <span class="text-tech-cyan font-semibold">BTech CSE</span> undergraduate. I possess a solid command over core programming languages like <span class="text-white">C, C++, Java, and Python</span>, coupled with deep proficiency in modern web technologies including <span class="text-white">React, Node.js, HTML, JS, and Tailwind CSS</span>.
+                    </p>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                        Equipped with a creative mindset, I also bring a strong passion for UI/UX design, photography, and digital video production, blending technical engineering with artistic flair to build comprehensive, visually stunning digital products.
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-tech-emerald font-semibold bg-tech-emerald/10 px-4 py-2 rounded-lg border border-tech-emerald/20">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        Ready for Placement in Tech Roles
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 glass-card rounded-2xl p-8 card-3d card-3d-emerald">
+                    <div class="flex items-center mb-6">
+                        <i class="fa-solid fa-trophy text-3xl text-tech-emerald mr-4"></i>
+                        <h3 class="text-2xl font-semibold text-white font-heading">Key Achievements</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start bg-slate-800/50 p-3 rounded-lg border border-slate-700 hover:border-tech-emerald/50 transition-colors">
+                            <i class="fas fa-check-circle text-tech-emerald mr-3 mt-1"></i>
+                            <span class="text-slate-300">Augmented <strong class="text-white">Gmail correspondence</strong> throughput by 25% via streamlined protocols.</span>
+                        </li>
+                        <li class="flex items-start bg-slate-800/50 p-3 rounded-lg border border-slate-700 hover:border-tech-emerald/50 transition-colors">
+                            <i class="fas fa-check-circle text-tech-emerald mr-3 mt-1"></i>
+                            <span class="text-slate-300">Accomplished <strong class="text-white">FreeCodeCamp Certified Developer</strong> by creating immersive JS projects.</span>
+                        </li>
+                        <li class="flex items-start bg-slate-800/50 p-3 rounded-lg border border-slate-700 hover:border-tech-emerald/50 transition-colors">
+                            <i class="fas fa-check-circle text-tech-emerald mr-3 mt-1"></i>
+                            <span class="text-slate-300">Clinched <strong class="text-white">Silver Badge</strong> in Python on HackerRank & <strong class="text-white">Star badge</strong> on HackerEarth.</span>
+                        </li>
+                        <li class="flex items-start bg-slate-800/50 p-3 rounded-lg border border-slate-700 hover:border-tech-emerald/50 transition-colors">
+                            <i class="fas fa-check-circle text-tech-emerald mr-3 mt-1"></i>
+                            <span class="text-slate-300">Secured a <strong class="text-white">3⋆ (1600+) tier</strong> on CodeChef for competitive programming.</span>
+                        </li>
+                        <li class="flex items-start bg-slate-800/50 p-3 rounded-lg border border-slate-700 hover:border-tech-emerald/50 transition-colors">
+                            <i class="fas fa-check-circle text-tech-emerald mr-3 mt-1"></i>
+                            <span class="text-slate-300">Deep proficiency in <strong class="text-white">Data Structures and Algorithms (DSA)</strong> through continuous problem solving.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding bg-tech-darker relative">
+        <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-heading text-white inline-block">
+                    Technical & <span class="text-tech-cyan">Soft Skills</span>
+                </h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-tech-blue to-tech-cyan mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Core Programming -->
+                <div class="glass-card p-6 rounded-2xl card-3d group">
+                    <div class="w-14 h-14 bg-tech-blue/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-code text-tech-blue text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4 font-heading">Programming</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">C / C++</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Java</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Python</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">PHP</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">DSA</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">DBMS</span>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="glass-card p-6 rounded-2xl card-3d group">
+                    <div class="w-14 h-14 bg-tech-cyan/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-globe text-tech-cyan text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4 font-heading">Web Dev</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">HTML5/CSS3</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">React.js</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Node.js</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Others -->
+                <div class="glass-card p-6 rounded-2xl card-3d group">
+                    <div class="w-14 h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-screwdriver-wrench text-purple-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4 font-heading">Tools & Media</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Git/GitHub</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Firebase</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Figma</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Web Analytics</span>
+                        <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-md text-sm border border-slate-700">Premiere Pro</span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills (Newly Added) -->
+                <div class="glass-card p-6 rounded-2xl card-3d group border border-tech-emerald/30">
+                    <div class="w-14 h-14 bg-tech-emerald/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-people-arrows text-tech-emerald text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4 font-heading">Soft Skills</h3>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center text-sm text-slate-300"><i class="fa-solid fa-comments text-tech-emerald w-6"></i> Effective Communication</div>
+                        <div class="flex items-center text-sm text-slate-300"><i class="fa-solid fa-puzzle-piece text-tech-emerald w-6"></i> Problem Solving</div>
+                        <div class="flex items-center text-sm text-slate-300"><i class="fa-solid fa-users text-tech-emerald w-6"></i> Team Collaboration</div>
+                        <div class="flex items-center text-sm text-slate-300"><i class="fa-solid fa-sync text-tech-emerald w-6"></i> Constant Adaptability</div>
+                        <div class="flex items-center text-sm text-slate-300"><i class="fa-solid fa-clock text-tech-emerald w-6"></i> Time Management</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section-padding bg-tech-dark relative">
+        <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-heading text-white inline-block">
+                    Education & <span class="text-purple-400">Certifications</span>
+                </h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-purple-500 to-tech-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+                <!-- BTech -->
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-l-tech-blue card-3d shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 opacity-5"><i class="fa-solid fa-graduation-cap text-9xl"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-2 font-heading">Lovely Professional University</h3>
+                    <p class="text-tech-cyan font-semibold text-lg mb-2">BTech - Computer Science and Engineering</p>
+                    <p class="text-slate-400 text-sm mb-4 font-mono"><i class="fa-regular fa-calendar mr-2"></i>August 2023 - August 2027</p>
+                    <p class="text-slate-300">Focusing on advanced algorithms, data structures, cloud computing, and full-stack software development.</p>
+                </div>
+
+                <!-- High School -->
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-l-tech-blue card-3d relative overflow-hidden">
+                    <h3 class="text-2xl font-bold text-white mb-2 font-heading">Intermediate DCM Cantt</h3>
+                    <p class="text-tech-cyan font-semibold text-lg mb-2">High School</p>
+                    <p class="text-slate-400 text-sm mb-4 font-mono"><i class="fa-regular fa-calendar mr-2"></i>March 2022 - March 2023</p>
+                    <p class="text-slate-300">Built a robust foundation in PCM, laying the groundwork for complex analytical problem-solving.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cert 1 -->
+                <div class="glass-card p-5 rounded-xl border border-slate-700/50 card-3d">
+                    <i class="fa-solid fa-certificate text-purple-400 text-2xl mb-3"></i>
+                    <h4 class="text-lg font-semibold text-white mb-1">UI/UX Design</h4>
+                    <p class="text-slate-400 text-xs font-mono mb-3">CipherSchools | Aug 2025</p>
+                    <p class="text-slate-300 text-sm">Figma mastery and user-centered design principles.</p>
+                </div>
+                <!-- Cert 2 -->
+                <div class="glass-card p-5 rounded-xl border border-slate-700/50 card-3d">
+                    <i class="fa-solid fa-certificate text-purple-400 text-2xl mb-3"></i>
+                    <h4 class="text-lg font-semibold text-white mb-1">Product Management</h4>
+                    <p class="text-slate-400 text-xs font-mono mb-3">CipherSchools | Aug 2025</p>
+                    <p class="text-slate-300 text-sm">Product strategy, ideation, and go-to-market execution.</p>
+                </div>
+                <!-- Cert 3 -->
+                <div class="glass-card p-5 rounded-xl border border-slate-700/50 card-3d">
+                    <i class="fa-solid fa-certificate text-purple-400 text-2xl mb-3"></i>
+                    <h4 class="text-lg font-semibold text-white mb-1">Web Analytics</h4>
+                    <p class="text-slate-400 text-xs font-mono mb-3">MindLuster | Feb 2024</p>
+                    <p class="text-slate-300 text-sm">Interpreting website visitor data and performance funnels.</p>
+                </div>
+                <!-- Cert 4 -->
+                <div class="glass-card p-5 rounded-xl border border-slate-700/50 card-3d">
+                    <i class="fa-solid fa-certificate text-purple-400 text-2xl mb-3"></i>
+                    <h4 class="text-lg font-semibold text-white mb-1">Responsive Web Design</h4>
+                    <p class="text-slate-400 text-xs font-mono mb-3">FreeCodeCamp | Nov 2023</p>
+                    <p class="text-slate-300 text-sm">Mastered fluid grids and modern CSS architecture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Projects Section -->
+    <section id="projects" class="section-padding bg-tech-darker relative">
+        <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-heading text-white inline-block">
+                    Full-Stack <span class="text-tech-blue">Projects</span>
+                </h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-tech-blue to-tech-cyan mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                <!-- Proj 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden card-3d border-t-4 border-t-tech-blue flex flex-col h-full">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center relative overflow-hidden group">
+                        <img src="k3.png" alt="ManageX Project" class="w-full h-full object-cover z-10 transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-tech-blue/20 to-transparent z-20"></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white font-heading">ManageX</h3>
+                        </div>
+                        <p class="text-tech-blue text-sm font-semibold mb-4 tracking-wider">MONGODB • EXPRESS.JS • REACT.JS • NODE.JS</p>
+                        <p class="text-slate-300 mb-6 text-sm flex-grow">A scalable task management platform streamlining team workflows, task tracking & real-time collaboration with an intuitive and modern UI.</p>
+                        <div class="pt-4 border-t border-slate-700 mt-auto flex gap-3">
+                            <a href="https://task-manager-ls3tw3abo-kunal-mainis-projects.vercel.app/" target="_blank" class="flex-1 text-center bg-tech-cyan hover:bg-cyan-500 text-slate-900 py-2 rounded-lg font-bold transition-colors">
+                                <i class="fa-solid fa-eye"></i> Live
+                            </a>
+                            <a href="https://github.com/Kunalmaini2205/PEP" target="_blank" class="flex-1 text-center bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white py-2 rounded-lg transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div> 
+
+                <!-- Proj 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden card-3d border-t-4 border-t-tech-cyan flex flex-col h-full">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center relative overflow-hidden group">
+                        <img src="k4.png" alt="RoamAi Planner Project" class="w-full h-full object-cover z-10 transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-tech-cyan/20 to-transparent z-20"></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white font-heading">RoamAi Planner</h3>
+                        </div>
+                        <p class="text-tech-cyan text-sm font-semibold mb-4 tracking-wider">NEXT.JS • FIREBASE • OPENAI API</p>
+                        <p class="text-slate-300 mb-6 text-sm flex-grow">An AI-powered travel assistant that generates personalized day-wise itineraries, featuring real-time data, and a fully functional AI chat assistant.</p>
+                        <div class="pt-4 border-t border-slate-700 mt-auto flex gap-3">
+                            <a href="https://roam-ai-f5qo.vercel.app/" target="_blank" class="flex-1 text-center bg-tech-cyan hover:bg-cyan-500 text-slate-900 py-2 rounded-lg font-bold transition-colors">
+                                <i class="fa-solid fa-eye"></i> Live
+                            </a>
+                            <a href="https://github.com/Kunalmaini2205/RoamAi" target="_blank" class="flex-1 text-center bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white py-2 rounded-lg transition-colors font-medium">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proj 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden card-3d border-t-4 border-t-tech-emerald flex flex-col h-full">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center relative overflow-hidden group">
+                        <img src="k2.png" alt="LMS Platform Project" class="w-full h-full object-cover z-10 transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-tech-emerald/20 to-transparent z-20"></div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white font-heading">QuickCourt</h3>
+                        </div>
+                        <p class="text-tech-emerald text-sm font-semibold mb-4 tracking-wider">SPRING BOOT • REACT.JS • POSTGRESQL</p>
+                        <p class="text-slate-300 mb-6 text-sm flex-grow">A scalable sports booking platform connecting players and facility owners with real-time slot booking, game participation, and instant verification via an integrated Android app.</p>
+                        <div class="pt-4 border-t border-slate-700 mt-auto flex gap-3">
+                            <a href="https://quickcourt.vercel.app/" target="_blank" class="flex-1 text-center bg-tech-cyan hover:bg-cyan-500 text-slate-900 py-2 rounded-lg font-bold transition-colors">
+                                <i class="fa-solid fa-eye"></i> Live
+                            </a>
+                            <a href="https://github.com/Kunalmaini2205/Quick_Court" target="_blank" class="flex-1 text-center bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white py-2 rounded-lg transition-colors font-medium">
+                                <i class="fab fa-github mr-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI/UX & Product Section -->
+    <section class="section-padding bg-tech-dark relative" id="ui-ux">
+        <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-heading text-white inline-block">
+                    Design & <span class="text-purple-400">Product Strategy</span>
+                </h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-purple-400 to-tech-cyan mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- UI/UX Block -->
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-8 border-b border-slate-700 pb-2"><i class="fa-solid fa-pen-nib text-tech-cyan mr-3"></i>UI/UX Concepts</h3>
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl flex items-center justify-between card-3d border-l-2 border-slate-600 hover:border-tech-cyan">
+                            <div>
+                                <h4 class="text-lg font-bold text-white">PlugPoint EV App</h4>
+                                <p class="text-sm text-slate-400">Seamless EV charging booking prototype</p>
+                            </div>
+                            <a href="https://www.figma.com/file/3uwueAaEUocFLpTzdG0jzP/Untitled" target="_blank" class="p-3 bg-slate-800 hover:bg-tech-cyan hover:text-slate-900 rounded-full transition-colors"><i class="fa-brands fa-figma"></i></a>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl flex items-center justify-between card-3d border-l-2 border-slate-600 hover:border-tech-cyan">
+                            <div>
+                                <h4 class="text-lg font-bold text-white">IRCTC Redesign</h4>
+                                <p class="text-sm text-slate-400">Modern overhaul of ticket booking UI</p>
+                            </div>
+                            <a href="https://www.figma.com/proto/ytSARPkC3jvodauIQFeiQE" target="_blank" class="p-3 bg-slate-800 hover:bg-tech-cyan hover:text-slate-900 rounded-full transition-colors"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl flex items-center justify-between card-3d border-l-2 border-slate-600 hover:border-tech-cyan">
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Mylene Face Scrub</h4>
+                                <p class="text-sm text-slate-400">Clean product pamphlet layout</p>
+                            </div>
+                            <a href="https://www.figma.com/file/MkMjj4LiO41ekhpXDBrBbr/Untitled" target="_blank" class="p-3 bg-slate-800 hover:bg-tech-cyan hover:text-slate-900 rounded-full transition-colors"><i class="fa-brands fa-figma"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Mngmt Block -->
+                <div id="product-management">
+                    <h3 class="text-2xl font-bold text-white mb-8 border-b border-slate-700 pb-2"><i class="fa-solid fa-chart-line text-purple-400 mr-3"></i>Product Teardowns</h3>
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl card-3d group border border-slate-700/50">
+                            <h4 class="text-lg font-bold text-white mb-2">Swiggy App Strategy Analysis</h4>
+                            <p class="text-sm text-slate-400 mb-4">A detailed breakdown of Swiggy's user experience and product decisions.</p>
+                            <a href="https://www.slideshare.net/slideshow/embed_code/key/vzM72FwwVtf1QV?hostedIn=slideshare&page=upload" target="_blank" class="text-purple-400 group-hover:text-white transition-colors text-sm font-semibold flex items-center">
+                                View Slide deck <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl card-3d group border border-slate-700/50">
+                            <h4 class="text-lg font-bold text-white mb-2">Instagram Feature Teardown</h4>
+                            <p class="text-sm text-slate-400 mb-4">Examining core user journeys, engagement metrics loops, and market position.</p>
+                            <a href="https://www.slideshare.net/slideshow/embed_code/key/MYoTz1i7HCrD4g?hostedIn=slideshare&page=upload" target="_blank" class="text-purple-400 group-hover:text-white transition-colors text-sm font-semibold flex items-center">
+                                View Slide deck <i class="fa-solid fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-tech-darker relative">
+        <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+            <div class="glass-card rounded-3xl p-8 md:p-14 border border-slate-700 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-tech-blue/10 rounded-full blur-3xl"></div>
+                
+                <div class="flex flex-col lg:flex-row gap-16 relative z-10">
+                    <div class="lg:w-5/12">
+                        <h2 class="text-4xl md:text-5xl font-bold font-heading text-white mb-6">Let's <span class="text-tech-cyan">Connect</span></h2>
+                        <p class="text-slate-400 text-lg mb-10 leading-relaxed">
+                            Currently open to new opportunities! I'm ready to bring my problem-solving skills and technical stack to a fast-paced team. Reach out to me anytime.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <a href="tel:8053152269" class="flex items-center p-4 glass-card rounded-xl hover:bg-slate-800 transition-colors group">
+                                <div class="w-12 h-12 rounded-full bg-tech-cyan/20 flex items-center justify-center mr-4 group-hover:bg-tech-cyan/40 transition-colors">
+                                    <i class="fa-solid fa-phone text-tech-cyan"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-bold uppercase">Phone</p>
+                                    <p class="text-white font-medium">+91 80531 52269</p>
+                                </div>
+                            </a>
+                            
+                            <a href="mailto:mainikunal5@gmail.com" class="flex items-center p-4 glass-card rounded-xl hover:bg-slate-800 transition-colors group">
+                                <div class="w-12 h-12 rounded-full bg-tech-blue/20 flex items-center justify-center mr-4 group-hover:bg-tech-blue/40 transition-colors">
+                                    <i class="fa-solid fa-envelope text-tech-blue"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-bold uppercase">Email</p>
+                                    <p class="text-white font-medium truncate w-48 md:w-auto">mainikunal5@gmail.com</p>
+                                </div>
+                            </a>
+                            
+                            <div class="flex items-center p-4 glass-card rounded-xl">
+                                <div class="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-location-dot text-slate-300"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-bold uppercase">Location</p>
+                                    <p class="text-white font-medium">Ambala, Haryana, India</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 mt-8">
+                            <a href="https://github.com/Kunalmaini2205" target="_blank" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-xl text-white hover:text-tech-cyan hover:border-tech-cyan transition-all transform hover:scale-110">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/kunalmaini08/" target="_blank" class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-xl text-white hover:text-tech-blue hover:border-tech-blue transition-all transform hover:scale-110">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-7/12">
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-400 mb-2">Your Name</label>
+                                    <input type="text" id="name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-tech-cyan focus:ring-1 focus:ring-tech-cyan transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-400 mb-2">Your Email</label>
+                                    <input type="email" id="email" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-tech-cyan focus:ring-1 focus:ring-tech-cyan transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">Subject</label>
+                                <input type="text" id="subject" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-tech-cyan focus:ring-1 focus:ring-tech-cyan transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">Message</label>
+                                <textarea id="message" rows="5" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-tech-cyan focus:ring-1 focus:ring-tech-cyan transition-colors resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-tech-blue hover:bg-blue-600 border-b-4 border-blue-800 text-white font-bold py-4 rounded-lg flex items-center justify-center transition-colors btn-3d shadow-lg shadow-blue-500/30">
+                                <i class="fa-solid fa-paper-plane mr-2"></i> Send Message
+                            </button>
+                        </form>
+                        <div id="form-message" class="mt-4 p-4 rounded-lg hidden text-center border"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050810] border-t border-slate-800 text-slate-400 py-10">
+        <div class="max-w-screen-xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center mb-6 md:mb-0">
+                <i class="fa-solid fa-code text-tech-cyan mr-2 text-xl"></i>
+                <span class="text-white font-heading font-bold text-xl tracking-wide">KUNAL MAINI</span>
+            </div>
+            
+            <p class="text-sm border-blue-600 text-center">&copy; 2025. Engineered with precision. All rights reserved.</p>
+            
+            <button onclick="window.scrollTo(0,0)" class="mt-6 md:mt-0 w-10 h-10 rounded-full glass-card hover:bg-slate-700 flex items-center justify-center text-white transition-colors border border-slate-700 hover:border-tech-cyan">
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Setup Particles background
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": ["#06b6d4", "#3b82f6"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#3b82f6",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1.5,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 140, "line_linked": { "opacity": 0.8 } },
+                    "push": { "particles_nb": 3 }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Initialize mobile menu & scrolling effect
+        const menuBtn = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('a[href^="#"]');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function() {
+                if (mobileMenu.classList.contains('flex')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 30) {
+                navbar.classList.add('shadow-lg', 'shadow-blue-900/10');
+            } else {
+                navbar.classList.remove('shadow-lg', 'shadow-blue-900/10');
+            }
+        });
+
+        // Handle Form Display
+        const form = document.getElementById('contact-form');
+        const messageDiv = document.getElementById('form-message');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            messageDiv.classList.remove('hidden', 'bg-red-500/20', 'border-red-500', 'text-red-400');
+            messageDiv.classList.add('bg-tech-emerald/20', 'border-tech-emerald', 'text-tech-emerald');
+            messageDiv.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Message sent successfully, <strong>${name}</strong>. I will be in touch!`;
+            form.reset();
+            setTimeout(() => { messageDiv.classList.add('hidden'); }, 4000);
+        });
+    </script>
+</body>
+</html>
